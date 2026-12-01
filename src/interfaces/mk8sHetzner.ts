@@ -18,8 +18,6 @@ export interface HetznerJoinParams {
 
   nodePoolName: string;
 
-  [x: string]: any;
-
 }
 
 export interface HetznerPool {
@@ -69,10 +67,12 @@ export interface HetznerProvider {
 
   autoscaler?: AutoscalerConfig;
 
-  floatingIPSelector?: {
-  [x: string]: string;
+  floatingIPSelector?: HetznerProviderFloatingIpSelector;
 
-};
+}
+
+export interface HetznerProviderFloatingIpSelector {
+  [x: string]: string;
 
 }
 

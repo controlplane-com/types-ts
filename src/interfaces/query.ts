@@ -64,7 +64,9 @@ export interface Term {
 
   tag?: string;
 
-  value?: string | number | boolean | Date;
+  value?: TermValue;
 
 }
+
+export type TermValue = string | number | boolean | Date;
 

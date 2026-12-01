@@ -6,9 +6,9 @@ export interface AccountEvent {
 
   created?: Date;
 
-  delivered?: Date;
+  delivered?: string;
 
-  payload?: {
+  payload: {
   accountCreated?: {
   version: number;
 

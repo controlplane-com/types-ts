@@ -13,17 +13,15 @@ export interface UserSettings {
 
   links?: Links;
 
-  global?: UserSettingsGlobal;
+  global?: {
+  [x: string]: any;
+
+};
 
   orgs?: {
   [x: string]: UserSettingsOrg;
 
 };
-
-}
-
-export interface UserSettingsGlobal {
-  [x: string]: any;
 
 }
 

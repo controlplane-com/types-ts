@@ -5,8 +5,6 @@ import { Labels, Taints, MaxPods, UnmanagedPool, AutoscalerConfig, PreInstallScr
 export interface OblivusJoinParams {
   nodePoolName: string;
 
-  [x: string]: any;
-
 }
 
 export interface OblivusPool {

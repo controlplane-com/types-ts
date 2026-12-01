@@ -1,13 +1,12 @@
 /* auto-generated */
 
+import { Name } from './base.js';
 
 export type EnvCollection = EnvVar[];
 
-export type EnvFromCollection = EnvFromSource[];
-
 export interface EnvFromSource {
   secretRef: {
-  name: string;
+  name: Name;
 
 };
 
@@ -16,7 +15,7 @@ export interface EnvFromSource {
 export type EnvName = string;
 
 export interface EnvVar {
-  name: string;
+  name: EnvName;
 
   value?: string;
 

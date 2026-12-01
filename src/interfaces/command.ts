@@ -1,8 +1,8 @@
 /* auto-generated */
 
 import { Kind, Links, Tags, Name } from './base.js';
-import { Term } from './query.js';
-import { VolumeSnapshot, VolumeSetSpec, VolumeSetStatus } from './volumeSet.js';
+import { Query } from './query.js';
+import { PersistentVolumeStatus, VolumeSet, VolumeSnapshot, DiskType } from './volumeSet.js';
 import { ContainerOverride } from './workload.js';
 import { JobExecutionCondition } from './cronjob.js';
 import { ContainerStatus } from './containerstatus.js';
@@ -15,7 +15,12 @@ export interface Cluster {
 }
 
 export interface Clusters {
-  [x: string]: Cluster;
+  [x: string]: {
+  clusterId?: string;
+
+  since?: Date;
+
+};
 
 }
 
@@ -50,38 +55,24 @@ export interface Command {
 
 };
 
-  conflictQuery?: {
-  kind?: Kind;
-
-  context?: {
-  [x: string]: any;
-
-};
-
-  fetch?: 'links' | 'items';
-
-  spec?: {
-  match?: 'all' | 'any' | 'none';
-
-  terms?: Term[];
-
-  sort?: {
-  by: string;
-
-  order?: 'asc' | 'desc';
-
-};
-
-};
-
-};
+  conflictQuery?: Query;
 
 }
 
 export type CommandLifecycleStage = 'pending' | 'running' | 'cancellation-requested' | 'cancelled' | 'completed' | 'failed';
 
+export interface CommandSpec {
+  [x: string]: any;
+
+}
+
+export interface CommandStatus {
+  [x: string]: any;
+
+}
+
 export interface CopyVolumeSideStatus {
-  stage: 'capture-source' | 'await-receiver' | 'apply-source-egress' | 'run-bulk-sync' | 'prepare-destination' | 'apply-receiver' | 'await-bulk-sync' | 'commit-and-prepare-swap' | 'shutdown-target-replica' | 'await-target-replica-termination' | 'cleanup-k8s' | 'fail';
+  stage: string;
 
   messages?: string[];
 
@@ -127,7 +118,7 @@ export interface CopyVolumeStatus {
   messages?: string[];
 
   source?: {
-  stage: 'capture-source' | 'await-receiver' | 'apply-source-egress' | 'run-bulk-sync' | 'prepare-destination' | 'apply-receiver' | 'await-bulk-sync' | 'commit-and-prepare-swap' | 'shutdown-target-replica' | 'await-target-replica-termination' | 'cleanup-k8s' | 'fail';
+  stage: string;
 
   messages?: string[];
 
@@ -142,7 +133,7 @@ export interface CopyVolumeStatus {
 };
 
   target?: {
-  stage: 'capture-source' | 'await-receiver' | 'apply-source-egress' | 'run-bulk-sync' | 'prepare-destination' | 'apply-receiver' | 'await-bulk-sync' | 'commit-and-prepare-swap' | 'shutdown-target-replica' | 'await-target-replica-termination' | 'cleanup-k8s' | 'fail';
+  stage: string;
 
   messages?: string[];
 
@@ -173,8 +164,6 @@ export interface CopyVolumeStatus {
 
   newVolumeSize?: number;
 
-  newVolumeZone?: string;
-
   destinationDeviceIdToRemove?: string;
 
   targetHasWorkloadPod?: boolean;
@@ -204,7 +193,7 @@ export interface CreateVolumeSnapshotSpec {
 
   volumeIndex: number;
 
-  snapshotName: string;
+  snapshotName: Name;
 
   snapshotExpirationDate?: Date;
 
@@ -243,43 +232,7 @@ export interface DeleteCloudDevicesStatus {
 
 };
 
-  volume: {
-  lifecycle?: 'creating' | 'unused' | 'unbound' | 'bound' | 'deleted' | 'repairing';
-
-  storageDeviceId?: string;
-
-  oldStorageDeviceIds?: string[];
-
-  resourceName?: string;
-
-  index: number;
-
-  currentSize: number;
-
-  currentBytesUsed?: number;
-
-  currentBytesFree?: number;
-
-  iops?: number;
-
-  throughput?: number;
-
-  driver: string;
-
-  diskType?: 'gp3' | 'pd-balanced' | 'pd-ssd' | 'hyperdisk-balanced' | 'PremiumV2_LRS' | 'do-block-storage' | 'hcloud-volume' | 'linode-block-storage' | 'oci-bv-balanced' | 'juicefs' | 'hostpath';
-
-  volumeSnapshots?: VolumeSnapshot[];
-
-  attributes?: {
-  [x: string]: string;
-
-};
-
-  zone?: string;
-
-  node?: string;
-
-};
+  volume: PersistentVolumeStatus;
 
   stage: 'delete-snapshots' | 'delete-volume' | 'finalize-volume-deletion' | 'update-volume-set';
 
@@ -358,39 +311,22 @@ export interface DeleteVolumeSetLocationStatus {
 }
 
 export interface DeleteVolumeSetSpec {
-  volumeSet: {
-  id?: string;
-
-  name?: Name;
-
-  kind?: Kind;
-
-  version?: number;
-
-  description?: string;
-
-  tags?: Tags;
-
-  created?: Date;
-
-  lastModified?: Date;
-
-  links?: Links;
-
-  spec: VolumeSetSpec;
-
-  status?: VolumeSetStatus;
-
-  gvc?: any;
-
-};
+  volumeSet: VolumeSet;
 
   locations?: string[];
 
 }
 
 export interface DeleteVolumeSetStatus {
-  [x: string]: DeleteVolumeSetLocationStatus;
+  [x: string]: {
+  stage: 'delete-volumes' | 'delete-orphaned-volumes' | 'cleanup-filesystem' | 'complete';
+
+  volumes?: {
+  [x: string]: DeleteCloudDevicesStatus;
+
+};
+
+};
 
 }
 
@@ -411,23 +347,7 @@ export interface DeleteVolumeSnapshotStatus {
 
 };
 
-  snapshot: {
-  name: string;
-
-  id?: string;
-
-  created: Date;
-
-  expires?: Date;
-
-  size?: number;
-
-  tags?: {
-  [x: string]: string;
-
-}[];
-
-};
+  snapshot: VolumeSnapshot;
 
   stage: 'delete-snapshot' | 'await-snapshot-deletion' | 'update-volume-set';
 
@@ -591,9 +511,9 @@ export interface RunCronWorkloadStatus {
 
   workloadVersion?: number;
 
-  startTime?: string;
+  startTime?: Date;
 
-  completionTime?: string;
+  completionTime?: Date;
 
   conditions?: JobExecutionCondition[];
 
@@ -602,7 +522,7 @@ export interface RunCronWorkloadStatus {
 
 };
 
-  firstImagePullBackOffTime?: string;
+  firstImagePullBackOffTime?: Date;
 
   details?: 'invalid' | 'removed';
 
@@ -642,7 +562,7 @@ export interface ShrinkVolumeStatus {
 
   oldVolumeSize?: number;
 
-  oldDiskType?: 'gp3' | 'pd-balanced' | 'pd-ssd' | 'hyperdisk-balanced' | 'PremiumV2_LRS' | 'do-block-storage' | 'hcloud-volume' | 'linode-block-storage' | 'oci-bv-balanced' | 'juicefs' | 'hostpath';
+  oldDiskType?: DiskType;
 
   newStorageDeviceId?: string;
 

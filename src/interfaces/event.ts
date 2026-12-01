@@ -16,22 +16,7 @@ export interface Event {
 
   pinned?: boolean;
 
-  context?: {
-  category?: string;
-
-  component?: 'actuator' | 'dns-updater' | 'scheduler' | 'iam-broker' | 'metadata-proxy' | 'data-service' | 'mk8s' | 'other';
-
-  cloudProvider?: string;
-
-  cluster?: string;
-
-  principalLink?: string;
-
-  fingerprint?: string;
-
-  [x: string]: any;
-
-};
+  context?: EventContext;
 
 }
 
@@ -47,8 +32,6 @@ export interface EventContext {
   principalLink?: string;
 
   fingerprint?: string;
-
-  [x: string]: any;
 
 }
 

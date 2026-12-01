@@ -70,7 +70,32 @@ export interface MemcacheCluster {
 
 };
 
-  status?: ClusterStatus;
+  status?: {
+  [x: string]: any;
+
+};
+
+}
+
+export interface MemcacheClusterSpec {
+  nodeCount: number;
+
+  nodeSizeGiB: number;
+
+  version?: '1.6.17' | '1.5.22';
+
+  options?: {
+  evictionsDisabled?: boolean;
+
+  idleTimeoutSeconds?: number;
+
+  maxItemSizeKiB?: number;
+
+  maxConnections?: number;
+
+};
+
+  locations?: string[];
 
 }
 

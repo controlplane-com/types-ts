@@ -21,9 +21,36 @@ export interface SandboxImage {
 
   links?: Links;
 
-  spec: SandboxImageSpec;
+  spec: {
+  base?: {
+  image?: string;
 
-  status?: SandboxImageStatus;
+};
+
+  tag?: string;
+
+  type?: string;
+
+};
+
+  status?: {
+  phase?: 'pending' | 'queued' | 'building' | 'ready' | 'failed';
+
+  imageLink?: string;
+
+  imageRef?: string;
+
+  buildId?: string;
+
+  builtFingerprint?: string;
+
+  error?: string;
+
+  buildDuration?: number;
+
+  lastBuildAt?: Date;
+
+};
 
 }
 
@@ -34,6 +61,8 @@ export interface SandboxImageSpec {
 };
 
   tag?: string;
+
+  type?: string;
 
 }
 

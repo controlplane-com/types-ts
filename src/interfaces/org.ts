@@ -9,6 +9,8 @@ export interface AuthConfig {
 
   samlOnly?: boolean;
 
+  allowedProviders?: string[];
+
 }
 
 export interface ObservabilityConfig {
@@ -41,9 +43,87 @@ export interface Org {
 
   name?: string;
 
-  spec?: OrgSpec;
+  spec?: {
+  logging?: {
+  s3?: S3Logging;
 
-  status?: OrgStatus;
+  coralogix?: CoralogixLogging;
+
+  datadog?: DatadogLogging;
+
+  logzio?: LogzioLogging;
+
+  elastic?: ElasticLogging;
+
+  cloudWatch?: CloudWatchLogging;
+
+  fluentd?: FluentdLogging;
+
+  stackdriver?: StackdriverLogging;
+
+  syslog?: SyslogLogging;
+
+  opentelemetry?: OpenTelemetryLogging;
+
+  loki?: LokiLogging;
+
+};
+
+  extraLogging?: OrgSpecLogging[];
+
+  tracing?: Tracing;
+
+  sessionTimeoutSeconds?: number;
+
+  authConfig?: {
+  domainAutoMembers?: string[];
+
+  samlOnly?: boolean;
+
+  allowedProviders?: string[];
+
+};
+
+  observability?: {
+  logsRetentionDays?: number;
+
+  metricsRetentionDays?: number;
+
+  tracesRetentionDays?: number;
+
+  defaultAlertEmails?: string[];
+
+};
+
+  security?: {
+  threatDetection?: {
+  enabled: boolean;
+
+  minimumSeverity?: 'warning' | 'error' | 'critical';
+
+  syslog?: {
+  transport?: 'tcp' | 'udp';
+
+  host: string;
+
+  port: number;
+
+};
+
+};
+
+};
+
+};
+
+  status?: {
+  accountLink?: string;
+
+  active?: boolean;
+
+  endpointPrefix?: string;
+
+};
 
 }
 
@@ -82,7 +162,54 @@ export interface OrgSpec {
 
 };
 
-  extraLogging?: {
+  extraLogging?: OrgSpecLogging[];
+
+  tracing?: Tracing;
+
+  sessionTimeoutSeconds?: number;
+
+  authConfig?: {
+  domainAutoMembers?: string[];
+
+  samlOnly?: boolean;
+
+  allowedProviders?: string[];
+
+};
+
+  observability?: {
+  logsRetentionDays?: number;
+
+  metricsRetentionDays?: number;
+
+  tracesRetentionDays?: number;
+
+  defaultAlertEmails?: string[];
+
+};
+
+  security?: {
+  threatDetection?: {
+  enabled: boolean;
+
+  minimumSeverity?: 'warning' | 'error' | 'critical';
+
+  syslog?: {
+  transport?: 'tcp' | 'udp';
+
+  host: string;
+
+  port: number;
+
+};
+
+};
+
+};
+
+}
+
+export interface OrgSpecLogging {
   s3?: S3Logging;
 
   coralogix?: CoralogixLogging;
@@ -104,30 +231,6 @@ export interface OrgSpec {
   opentelemetry?: OpenTelemetryLogging;
 
   loki?: LokiLogging;
-
-}[];
-
-  tracing?: Tracing;
-
-  sessionTimeoutSeconds?: number;
-
-  authConfig?: AuthConfig;
-
-  observability?: {
-  logsRetentionDays?: number;
-
-  metricsRetentionDays?: number;
-
-  tracesRetentionDays?: number;
-
-  defaultAlertEmails?: string[];
-
-};
-
-  security?: {
-  threatDetection?: ThreatDetection;
-
-};
 
 }
 

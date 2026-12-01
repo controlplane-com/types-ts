@@ -7,6 +7,8 @@ export interface CustomEncryptionRegion {
 
 }
 
+export type DiskType = 'gp3' | 'pd-balanced' | 'pd-ssd' | 'hyperdisk-balanced' | 'PremiumV2_LRS' | 'do-block-storage' | 'hcloud-volume' | 'linode-block-storage' | 'oci-bv-balanced' | 'hostpath' | 'juicefs';
+
 export interface FileSystem {
   name: string;
 
@@ -65,7 +67,7 @@ export interface PersistentVolumeStatus {
 
   driver: string;
 
-  diskType?: 'gp3' | 'pd-balanced' | 'pd-ssd' | 'hyperdisk-balanced' | 'PremiumV2_LRS' | 'do-block-storage' | 'hcloud-volume' | 'linode-block-storage' | 'oci-bv-balanced' | 'juicefs' | 'hostpath';
+  diskType?: DiskType;
 
   volumeSnapshots?: VolumeSnapshot[];
 
@@ -108,11 +110,83 @@ export interface VolumeSet {
 
   links?: Links;
 
-  spec: VolumeSetSpec;
+  spec: {
+  initialCapacity: number;
+
+  performanceClass?: PerformanceClassName;
+
+  storageClassSuffix?: string;
+
+  fileSystemType?: FileSystemType;
+
+  customEncryption?: {
+  regions?: {
+  [x: string]: CustomEncryptionRegion;
+
+};
+
+};
+
+  snapshots?: {
+  createFinalSnapshot?: boolean;
+
+  retentionDuration?: string;
+
+  schedule?: string;
+
+};
+
+  autoscaling?: {
+  maxCapacity?: number;
+
+  minFreePercentage?: number;
+
+  scalingFactor?: number;
+
+  predictive?: {
+  enabled?: boolean;
+
+  lookbackHours?: number;
+
+  projectionHours?: number;
+
+  minDataPoints?: number;
+
+  minGrowthRateGBPerHour?: number;
+
+  scalingFactor?: number;
+
+};
+
+};
+
+  mountOptions?: {
+  resources?: {
+  maxCpu?: string;
+
+  minCpu?: string;
+
+  minMemory?: string;
+
+  maxMemory?: string;
+
+};
+
+};
+
+};
 
   status?: VolumeSetStatus;
 
   gvc?: any;
+
+}
+
+export interface VolumeSetConfig {
+  locationVolumeZoneMap?: {
+  [x: string]: VolumeZoneMap;
+
+};
 
 }
 
@@ -133,7 +207,14 @@ export interface VolumeSetSpec {
 
 };
 
-  snapshots?: SnapshotSpec;
+  snapshots?: {
+  createFinalSnapshot?: boolean;
+
+  retentionDuration?: string;
+
+  schedule?: string;
+
+};
 
   autoscaling?: {
   maxCapacity?: number;

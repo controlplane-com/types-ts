@@ -7,7 +7,15 @@ export interface AwsIdentity {
 
   policyRefs?: PolicyRef[];
 
-  trustPolicy?: AwsPolicyDocument;
+  trustPolicy?: {
+  Version?: string;
+
+  Statement?: {
+  [x: string]: any;
+
+}[];
+
+};
 
   roleName?: AwsRoleName;
 
@@ -39,6 +47,15 @@ export interface AzureRoleAssignment {
 
 }
 
+export interface GcpCondition {
+  title: string;
+
+  description?: string;
+
+  expression: string;
+
+}
+
 export interface GcpIdentity {
   cloudAccountLink: string;
 
@@ -50,6 +67,15 @@ export interface GcpIdentity {
   resource?: string;
 
   roles?: GcpRoleName[];
+
+  condition?: {
+  title: string;
+
+  description?: string;
+
+  expression: string;
+
+};
 
 }[];
 
@@ -81,7 +107,15 @@ export interface Identity {
 
   policyRefs?: PolicyRef[];
 
-  trustPolicy?: AwsPolicyDocument;
+  trustPolicy?: {
+  Version?: string;
+
+  Statement?: {
+  [x: string]: any;
+
+}[];
+
+};
 
   roleName?: AwsRoleName;
 
@@ -98,6 +132,15 @@ export interface Identity {
   resource?: string;
 
   roles?: GcpRoleName[];
+
+  condition?: {
+  title: string;
+
+  description?: string;
+
+  expression: string;
+
+};
 
 }[];
 
@@ -150,7 +193,31 @@ export interface Identity {
 
   spicedbAccess?: SpicedbAccess[];
 
-  status?: Status;
+  status?: {
+  objectName?: string;
+
+  aws?: {
+  lastError?: string;
+
+  usable?: boolean;
+
+};
+
+  gcp?: {
+  lastError?: string;
+
+  usable?: boolean;
+
+};
+
+  azure?: {
+  lastError?: string;
+
+  usable?: boolean;
+
+};
+
+};
 
   gvc?: string;
 
@@ -164,7 +231,7 @@ export interface MemcacheAccess {
 }
 
 export interface NativeNetworkResource {
-  name: Name | string;
+  name: string;
 
   FQDN?: string;
 
@@ -183,7 +250,7 @@ export interface NativeNetworkResource {
 }
 
 export interface NetworkResource {
-  name: Name | string;
+  name: string;
 
   agentLink?: string;
 

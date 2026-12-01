@@ -1,6 +1,6 @@
 /* auto-generated */
 
-import { Priority, StringMatcher, RuntimeFractionalPercent, UInt32, GrpcService, ListStringMatcher, HeaderValue, HttpStatus, FractionalPercent, RuntimeFeatureFlag, ApiVersion, HeaderAppendAction, DurationRestricted, Duration, RetryPolicy, Empty, RouteMatch, RouteMatchRestricted, HeaderValueOption, DataSource, GoogleCallCredentials, Struct } from './envoyCommon.js';
+import { Priority, StringMatcher, RuntimeFractionalPercent, UInt32, GrpcService, ListStringMatcher, HeaderValue, HttpStatus, FractionalPercent, RuntimeFeatureFlag, ApiVersion, Duration, DurationRestricted, RetryPolicy, Empty, RouteMatch, RouteMatchRestricted, HeaderValueOption, DataSource, GoogleCallCredentials, Struct } from './envoyCommon.js';
 
 export interface BufferSettings {
   max_request_bytes?: number;
@@ -171,7 +171,7 @@ export interface GrpcJsonTranscoder {
   typed_config?: {
   proto_descriptor?: string;
 
-  proto_descriptor_bin?: any /* TODO: binary*/;
+  proto_descriptor_bin?: any;
 
   services?: string[];
 
@@ -247,42 +247,22 @@ export interface HeaderMutation {
   name: 'envoy.filters.http.header_mutation';
 
   typed_config?: {
-  mutations?: {
-  request_mutations?: HeaderMutationRule[];
-
-  response_mutations?: HeaderMutationRule[];
-
-};
-
   "@type": 'type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation';
+
+  mutations?: HeaderMutationMutations;
 
 };
 
 }
 
-export type HeaderMutationRule = {
-  remove: string;
+export interface HeaderMutationMutations {
+  request_mutations?: HeaderMutationRule[];
 
-} | {
-  append: {
-  append?: boolean;
+  response_mutations?: HeaderMutationRule[];
 
-  append_action?: HeaderAppendAction;
+}
 
-  keep_empty_value?: boolean;
-
-  header: {
-  raw_value?: any /* TODO: binary*/;
-
-  key: string;
-
-  value?: string;
-
-};
-
-};
-
-};
+export type HeaderMutationRule = any;
 
 export type HttpFilter = ExtAuthz | JwtAuthn | GrpcWeb | ConnectRpc | GrpcJsonTranscoder | Cors | RateLimit | HeaderMutation;
 
@@ -291,12 +271,7 @@ export interface HttpUri {
 
   cluster: string;
 
-  timeout: string | {
-  seconds?: number;
-
-  nanos?: number;
-
-};
+  timeout: Duration;
 
 }
 
@@ -379,19 +354,23 @@ export interface JwtProviderUIRestricted {
 
   audiences?: string[];
 
-  claim_to_headers?: {
+  claim_to_headers?: JwtProviderUiRestrictedClaimToHeaders[];
+
+  remote_jwks?: JwtProviderUiRestrictedRemoteJwks;
+
+}
+
+export interface JwtProviderUiRestrictedClaimToHeaders {
   header_name: string;
 
   claim_name: string;
 
-}[];
+}
 
-  remote_jwks?: {
+export interface JwtProviderUiRestrictedRemoteJwks {
   http_uri?: HttpUriRestricted;
 
   cache_duration?: DurationRestricted;
-
-};
 
 }
 
@@ -525,12 +504,7 @@ export interface RateLimitService {
 
 };
 
-  timeout?: string | {
-  seconds?: number;
-
-  nanos?: number;
-
-};
+  timeout?: Duration;
 
   initial_metadata?: HeaderValue[];
 

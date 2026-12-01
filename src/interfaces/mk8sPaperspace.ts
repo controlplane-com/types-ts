@@ -5,8 +5,6 @@ import { Labels, Taints, MaxPods, AutoscalerConfig, UnmanagedPool, PreInstallScr
 export interface PaperspaceJoinParams {
   nodePoolName: string;
 
-  [x: string]: any;
-
 }
 
 export interface PaperspacePool {

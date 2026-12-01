@@ -7,8 +7,6 @@ export interface LinodeJoinParams {
 
   nodePoolName: string;
 
-  [x: string]: any;
-
 }
 
 export interface LinodePool {

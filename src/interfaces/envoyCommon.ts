@@ -80,7 +80,7 @@ export interface CustomHealthCheck {
 export interface DataSource {
   filename?: string;
 
-  inline_bytes?: any /* TODO: binary*/;
+  inline_bytes?: any;
 
   inline_string?: string;
 
@@ -116,12 +116,14 @@ export interface DoubleRange {
 
 }
 
-export type Duration = string | {
+export type Duration = string | DurationObject;
+
+export interface DurationObject {
   seconds?: number;
 
   nanos?: number;
 
-};
+}
 
 export type DurationRestricted = string;
 
@@ -257,12 +259,7 @@ export interface GrpcService {
 
 };
 
-  timeout?: string | {
-  seconds?: number;
-
-  nanos?: number;
-
-};
+  timeout?: Duration;
 
   initial_metadata?: HeaderValue[];
 
@@ -292,7 +289,7 @@ export interface HeaderValue {
 
   value?: string;
 
-  raw_value?: any /* TODO: binary*/;
+  raw_value?: any;
 
 }
 
@@ -355,7 +352,7 @@ export interface HealthCheck {
 export interface HealthCheckPayload {
   text?: string;
 
-  binary?: any /* TODO: binary*/;
+  binary?: any;
 
 }
 
@@ -486,12 +483,7 @@ export interface IntRange {
 export interface KeepaliveSettings {
   interval?: Duration;
 
-  timeout: string | {
-  seconds?: number;
-
-  nanos?: number;
-
-};
+  timeout: Duration;
 
   interval_jitter?: Percent;
 
@@ -686,7 +678,7 @@ export interface SocketOption {
 
   int_value?: number;
 
-  buf_value?: any /* TODO: binary*/;
+  buf_value?: any;
 
   state?: 'STATE_PREBIND' | 'STATE_BOUND' | 'STATE_LISTENING';
 
@@ -736,12 +728,7 @@ export interface TcpKeepalive {
 }
 
 export interface TimeInterval {
-  base_interval: string | {
-  seconds?: number;
-
-  nanos?: number;
-
-};
+  base_interval: Duration;
 
   max_interval?: Duration;
 

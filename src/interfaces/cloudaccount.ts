@@ -5,6 +5,8 @@ import { Name, Kind, Tags, Links, CloudProvider } from './base.js';
 export interface AwsConfig {
   roleArn: string;
 
+  boundaryPolicyArn?: string;
+
 }
 
 export interface AzureConfig {
@@ -43,6 +45,15 @@ export interface CloudAccount {
   lastError?: string;
 
 };
+
+}
+
+export interface CloudAccountStatus {
+  usable?: boolean;
+
+  lastChecked?: Date;
+
+  lastError?: string;
 
 }
 

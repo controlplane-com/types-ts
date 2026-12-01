@@ -6,9 +6,9 @@ export interface UserEvent {
 
   created?: Date;
 
-  delivered?: Date;
+  delivered?: string;
 
-  payload?: {
+  payload: {
   userCreated?: {
   version: number;
 

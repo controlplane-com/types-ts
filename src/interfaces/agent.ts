@@ -21,7 +21,23 @@ export interface Agent {
 
   links?: Links;
 
-  status?: AgentStatus;
+  status?: {
+  bootstrapConfig?: {
+  registrationToken: string;
+
+  agentId: string;
+
+  agentLink: string;
+
+  hubEndpoint: string;
+
+  protocolVersion?: 'v1' | 'v2';
+
+};
+
+  protocolVersion?: 'v1' | 'v2';
+
+};
 
 }
 

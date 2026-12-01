@@ -3,9 +3,43 @@
 import { Name, Kind, Tags, Links } from './base.js';
 
 export interface AcmeChallenge {
-  http01?: Http01Challenge;
+  http01?: {
+};
 
-  dns01?: Dns01Challenge;
+  dns01?: {
+  provider?: Dns01Provider;
+
+  route53?: {
+  region: string;
+
+  hostedZoneId?: string;
+
+  secretLink: string;
+
+};
+
+  cloudDns?: {
+  project: string;
+
+  secretLink: string;
+
+};
+
+  azureDns?: {
+  resourceGroupName: string;
+
+  hostedZoneName?: string;
+
+  secretLink: string;
+
+};
+
+  cloudflare?: {
+  secretLink: string;
+
+};
+
+};
 
 }
 
@@ -22,9 +56,43 @@ export interface AcmeGenerator {
 };
 
   challenge: {
-  http01?: Http01Challenge;
+  http01?: {
+};
 
-  dns01?: Dns01Challenge;
+  dns01?: {
+  provider?: Dns01Provider;
+
+  route53?: {
+  region: string;
+
+  hostedZoneId?: string;
+
+  secretLink: string;
+
+};
+
+  cloudDns?: {
+  project: string;
+
+  secretLink: string;
+
+};
+
+  azureDns?: {
+  resourceGroupName: string;
+
+  hostedZoneName?: string;
+
+  secretLink: string;
+
+};
+
+  cloudflare?: {
+  secretLink: string;
+
+};
+
+};
 
 };
 
@@ -59,7 +127,7 @@ export interface CertificateGenerator {
   links?: Links;
 
   spec: {
-  provider: 'acme';
+  provider: CertificateGeneratorProvider;
 
   acme?: {
   server: string;
@@ -74,9 +142,39 @@ export interface CertificateGenerator {
 };
 
   challenge: {
-  http01?: Http01Challenge;
+  http01?: {
+};
 
-  dns01?: Dns01Challenge;
+  dns01?: {
+  provider?: Dns01Provider;
+
+  route53?: {
+  region: string;
+
+  hostedZoneId?: string;
+
+  secretLink: string;
+
+};
+
+  cloudDns?: {
+  project: string;
+
+  secretLink: string;
+
+};
+
+  azureDns?: {
+  resourceGroupName: string;
+
+  hostedZoneName?: string;
+
+  secretLink: string;
+
+};
+
+  cloudflare?: {
+  secretLink: string;
 
 };
 
@@ -84,14 +182,25 @@ export interface CertificateGenerator {
 
 };
 
-  status?: CertificateGeneratorStatus;
+};
+
+};
+
+  status?: {
+  ready?: boolean;
+
+  message?: string;
+
+  lastUpdated?: Date;
+
+};
 
 }
 
 export type CertificateGeneratorProvider = 'acme';
 
 export interface CertificateGeneratorSpec {
-  provider: 'acme';
+  provider: CertificateGeneratorProvider;
 
   acme?: {
   server: string;
@@ -106,9 +215,43 @@ export interface CertificateGeneratorSpec {
 };
 
   challenge: {
-  http01?: Http01Challenge;
+  http01?: {
+};
 
-  dns01?: Dns01Challenge;
+  dns01?: {
+  provider?: Dns01Provider;
+
+  route53?: {
+  region: string;
+
+  hostedZoneId?: string;
+
+  secretLink: string;
+
+};
+
+  cloudDns?: {
+  project: string;
+
+  secretLink: string;
+
+};
+
+  azureDns?: {
+  resourceGroupName: string;
+
+  hostedZoneName?: string;
+
+  secretLink: string;
+
+};
+
+  cloudflare?: {
+  secretLink: string;
+
+};
+
+};
 
 };
 
@@ -138,7 +281,7 @@ export interface CloudflareDns01 {
 }
 
 export interface Dns01Challenge {
-  provider?: 'cpln' | 'route53' | 'cloudDns' | 'azureDns' | 'cloudflare';
+  provider?: Dns01Provider;
 
   route53?: {
   region: string;

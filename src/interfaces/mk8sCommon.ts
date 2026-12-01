@@ -72,7 +72,7 @@ export interface ReadyRes {
 export type SshPublicKey = string;
 
 export interface Taint {
-  key?: string;
+  key?: SshPublicKey;
 
   value?: string;
 

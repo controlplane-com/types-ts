@@ -49,3 +49,8 @@ export interface SandboxSpec {
 
 export type SandboxType = 'dev' | 'worker';
 
+export interface SandboxVolume {
+  initialCapacity?: number;
+
+}
+

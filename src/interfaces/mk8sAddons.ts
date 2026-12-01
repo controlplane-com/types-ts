@@ -1,7 +1,6 @@
 /* auto-generated */
 
 import { Cpu, Memory } from './workload.js';
-import { Regex } from './base.js';
 
 export interface AwsECRAddonConfig {
   roleArn?: string;
@@ -68,18 +67,12 @@ export interface ByokAddonConfig {
 
   logLevel?: 'trace' | 'info' | 'error';
 
-  env?: {
-  [x: string]: string;
-
-};
+  env?: FlexibleAddonConfig;
 
 };
 
   maintainer?: {
-  env?: {
-  [x: string]: string;
-
-};
+  env?: FlexibleAddonConfig;
 
 };
 
@@ -256,10 +249,7 @@ export interface ByokAddonConfig {
 
   remote_timeout?: string;
 
-  headers?: {
-  [x: string]: string;
-
-};
+  headers?: FlexibleAddonConfig;
 
   write_relabel_configs?: {
   [x: string]: any;
@@ -294,10 +284,7 @@ export interface ByokAddonConfig {
 
 }[];
 
-  externalLabels?: {
-  [x: string]: string;
-
-};
+  externalLabels?: FlexibleAddonConfig;
 
 };
 
@@ -389,9 +376,9 @@ export interface KubevirtAddonConfig {
 export interface LogsAddonConfig {
   auditEnabled?: boolean;
 
-  includeNamespaces?: Regex;
+  includeNamespaces?: RegularExpression;
 
-  excludeNamespaces?: Regex;
+  excludeNamespaces?: RegularExpression;
 
   docker?: boolean;
 
@@ -411,36 +398,36 @@ export interface LogsAddonStatus {
 export interface MetricsAddonConfig {
   kubeState?: boolean;
 
-  kubeStateDrop?: string;
-
   coreDns?: boolean;
-
-  coreDnsDrop?: string;
 
   kubelet?: boolean;
 
-  kubeletDrop?: string;
-
   apiserver?: boolean;
-
-  apiserverDrop?: string;
 
   nodeExporter?: boolean;
 
-  nodeExporterDrop?: string;
-
   cadvisor?: boolean;
 
-  cadvisorDrop?: string;
+  kubeStateDrop?: RegularExpression;
+
+  coreDnsDrop?: RegularExpression;
+
+  kubeletDrop?: RegularExpression;
+
+  apiserverDrop?: RegularExpression;
+
+  nodeExporterDrop?: RegularExpression;
+
+  cadvisorDrop?: RegularExpression;
 
   scrapeAnnotated?: {
   intervalSeconds?: number;
 
-  includeNamespaces?: Regex;
+  includeNamespaces?: RegularExpression;
 
-  excludeNamespaces?: Regex;
+  excludeNamespaces?: RegularExpression;
 
-  retainLabels?: Regex;
+  retainLabels?: RegularExpression;
 
 };
 
@@ -467,13 +454,17 @@ export interface NvidiaAddonConfig {
 
 }
 
+export type Registry = string;
+
 export interface RegistryMirrorConfig {
-  mirrors?: ({
-  registry: string | '*';
+  mirrors?: {
+  registry: Registry;
 
   mirrors?: string[];
 
-})[];
+}[];
 
 }
+
+export type RegularExpression = string;
 

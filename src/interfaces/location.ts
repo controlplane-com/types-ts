@@ -27,9 +27,30 @@ export interface Location {
 
   region?: string;
 
-  spec?: LocationSpec;
+  spec?: {
+  enabled?: boolean;
 
-  status?: LocationStatus;
+};
+
+  status?: {
+  geo?: {
+  lat?: number;
+
+  lon?: number;
+
+  country?: string;
+
+  state?: string;
+
+  city?: string;
+
+  continent?: string;
+
+};
+
+  ipRanges?: string[];
+
+};
 
 }
 

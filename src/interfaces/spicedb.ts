@@ -12,8 +12,6 @@ export interface ClusterSpec {
 export interface ClusterStatus {
   externalEndpoint?: string;
 
-  [x: string]: any;
-
 }
 
 export interface SpicedbCluster {
@@ -44,7 +42,17 @@ export interface SpicedbCluster {
 
   alias?: string;
 
-  status?: ClusterStatus;
+  status?: {
+  externalEndpoint?: string;
+
+};
+
+}
+
+export interface SpicedbClusterSpec {
+  version?: '1.14.1';
+
+  locations?: string[];
 
 }
 

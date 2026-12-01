@@ -1,6 +1,35 @@
 /* auto-generated */
 
-import { RetryPolicy, DataSource, Empty, GoogleCallCredentials, Struct, ApiVersion, Duration, HttpStatus, HeaderValueOption } from './envoyCommon.js';
+import { Duration, HttpStatus, HeaderValueOption, RetryPolicy, DataSource, Empty, GoogleCallCredentials, Struct, ApiVersion } from './envoyCommon.js';
+
+export interface RateLimit {
+  domain: string;
+
+  stage?: number;
+
+  request_type?: 'internal' | 'external' | 'both';
+
+  timeout?: Duration;
+
+  failure_mode_deny?: boolean;
+
+  rate_limited_as_resource_exhausted?: boolean;
+
+  rate_limit_service?: RateLimitService;
+
+  enable_x_ratelimit_headers?: 'OFF' | 'DRAFT_VERSION_03';
+
+  disable_x_envoy_ratelimited_header?: boolean;
+
+  rate_limited_status?: HttpStatus;
+
+  response_headers?: HeaderValueOption[];
+
+  status_on_error?: HttpStatus;
+
+  stat_prefix?: string;
+
+}
 
 export interface RateLimitService {
   grpc_service: {
@@ -40,45 +69,11 @@ export interface RateLimitService {
 
 };
 
-  timeout?: string | {
-  seconds?: number;
-
-  nanos?: number;
-
-};
+  timeout?: Duration;
 
 };
 
   transport_api_version?: ApiVersion;
-
-}
-
-export interface RateLimit {
-  domain: string;
-
-  stage?: number;
-
-  request_type?: 'internal' | 'external' | 'both';
-
-  timeout?: Duration;
-
-  failure_mode_deny?: boolean;
-
-  rate_limited_as_resource_exhausted?: boolean;
-
-  rate_limit_service?: RateLimitService;
-
-  enable_x_ratelimit_headers?: 'OFF' | 'DRAFT_VERSION_03';
-
-  disable_x_envoy_ratelimited_header?: boolean;
-
-  rate_limited_status?: HttpStatus;
-
-  response_headers?: HeaderValueOption[];
-
-  status_on_error?: HttpStatus;
-
-  stat_prefix?: string;
 
 }
 

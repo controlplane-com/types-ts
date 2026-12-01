@@ -21,7 +21,10 @@ export interface AuditContext {
 
   links?: Links;
 
-  status?: AuditContextStatus;
+  status?: {
+  [x: string]: any;
+
+};
 
   origin?: 'default' | 'builtin';
 

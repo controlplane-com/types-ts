@@ -60,7 +60,7 @@ export interface VmSpec {
 
 };
 
-  guestOS?: 'linux' | 'windows';
+  guestOS?: VmSpecGuestOs;
 
   networks?: {
   name?: string;
@@ -99,4 +99,6 @@ export interface VmSpec {
   subdomain?: string;
 
 }
+
+export type VmSpecGuestOs = 'linux' | 'windows';
 

@@ -55,7 +55,7 @@ export interface NatsAccount {
 }
 
 export interface Opaque {
-  payload?: string | string;
+  payload?: string;
 
   encoding?: 'plain' | 'base64';
 
@@ -86,7 +86,7 @@ export interface Secret {
 
 }
 
-export type SecretData = Opaque | Tls | string | AwsKey | EcrPull | string | UsernamePassword | KeyPair | Dictionary | string | AzureConnector | NatsAccount;
+export type SecretData = AwsKey | AzureConnector | Dictionary | EcrPull | KeyPair | NatsAccount | Opaque | Tls | UsernamePassword | string;
 
 export interface Tls {
   key?: string;

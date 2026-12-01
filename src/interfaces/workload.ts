@@ -3,12 +3,10 @@
 import { EnvVar, EnvFromSource } from './env.js';
 import { Regex, Kind, Tags, Links } from './base.js';
 import { VolumeSpec } from './volumeSpec.js';
-import { DefaultOptions, LocalOptions } from './workloadOptions.js';
-import { AccessLog } from './envoyAccessLog.js';
-import { Cluster } from './envoyCluster.js';
-import { ExcExtAuth, ExcludedRateLimit } from './envoyExcExtAuth.js';
-import { HttpFilter } from './envoyHttp.js';
-import { SandboxIde, SandboxType } from './sandbox.js';
+import { DefaultOptions, LocalOptionsItem } from './workloadOptions.js';
+import { EnvoyFilters } from './envoy.js';
+import { VmSpec } from './vm.js';
+import { SandboxSpec } from './sandbox.js';
 
 export interface ContainerOverride {
   name: string;
@@ -203,6 +201,24 @@ export interface ContainerSpec {
 }
 
 export type Cpu = string;
+
+export interface CronWorkloadContainerOverride {
+  name: string;
+
+  env?: EnvVar[];
+
+  command?: string;
+
+  args?: string[];
+
+}
+
+export interface DisruptionBudget {
+  minAvailable?: string;
+
+  maxUnavailable?: string;
+
+}
 
 export interface Extras {
   affinity?: any;
@@ -454,11 +470,6 @@ export interface LoadBalancerStatus {
 
 export type Memory = string;
 
-export interface PodZoneMap {
-  [x: string]: string;
-
-}
-
 export interface ReadinessProbe {
   exec?: {
   command?: string[];
@@ -553,8 +564,6 @@ export interface RolloutOptions {
 
   terminationGracePeriodSeconds?: number;
 
-  rolloutOnReferenceChange?: boolean;
-
 }
 
 export type ScheduleType = string;
@@ -633,10 +642,10 @@ export interface Workload {
 
   defaultOptions?: DefaultOptions;
 
-  localOptions?: LocalOptions;
+  localOptions?: LocalOptionsItem[];
 
   job?: {
-  schedule: string;
+  schedule: ScheduleType;
 
   concurrencyPolicy?: 'Forbid' | 'Replace' | 'Allow';
 
@@ -649,22 +658,7 @@ export interface Workload {
 };
 
   sidecar?: {
-  envoy?: {
-  accessLog?: AccessLog[];
-
-  clusters?: Cluster[];
-
-  excludedExternalAuth?: ExcExtAuth[];
-
-  excludedRateLimit?: ExcludedRateLimit[];
-
-  http?: HttpFilter[];
-
-  network?: any[];
-
-  volumes?: VolumeSpec[];
-
-};
+  envoy?: EnvoyFilters;
 
 };
 
@@ -763,137 +757,9 @@ export interface Workload {
 
 };
 
-  vm?: {
-  bootDisk?: {
-  source?: {
-  oci?: {
-  image: string;
+  vm?: VmSpec;
 
-};
-
-  http?: {
-  url: string;
-
-  checksum?: string;
-
-};
-
-};
-
-  persist?: {
-  volumeSet: string;
-
-};
-
-  bus?: 'virtio' | 'sata' | 'scsi';
-
-  bootOrder?: number;
-
-};
-
-  cpu?: {
-  sockets?: number;
-
-  threads?: number;
-
-};
-
-  firmware?: {
-  bootloader?: 'bios' | 'efi';
-
-  secureBoot?: boolean;
-
-  uuid?: string;
-
-  serial?: string;
-
-  smbios?: {
-  manufacturer?: string;
-
-  product?: string;
-
-  version?: string;
-
-  sku?: string;
-
-  family?: string;
-
-};
-
-};
-
-  guestOS?: 'linux' | 'windows';
-
-  networks?: {
-  name?: string;
-
-}[];
-
-  cloudInit?: {
-  userData?: string;
-
-  userDataBase64?: string;
-
-  userDataSecret?: string;
-
-  sshPublicKeySecrets?: string[];
-
-};
-
-  accessCredentials?: ({
-  sshPublicKeySecret: string;
-
-  users: string[];
-
-  deliveryMethod?: 'qemuGuestAgent' | 'configDrive';
-
-})[];
-
-  runStrategy?: 'Always' | 'RerunOnFailure' | 'Manual' | 'Halted';
-
-  clock?: {
-  timezone?: string;
-
-};
-
-  hostname?: string;
-
-  subdomain?: string;
-
-};
-
-  sandbox?: {
-  ide?: SandboxIde;
-
-  type?: SandboxType;
-
-  password?: string;
-
-  token?: string;
-
-  volume?: {
-  initialCapacity?: number;
-
-};
-
-  appPort?: number;
-
-  scaleToZeroDelay?: number;
-
-  scaling?: {
-  maxSessions?: number;
-
-  minWorkers?: number;
-
-  maxWorkers?: number;
-
-  idleDeleteDelay?: number;
-
-};
-
-  ttl?: string;
-
-};
+  sandbox?: SandboxSpec;
 
 };
 
@@ -943,8 +809,6 @@ export interface Workload {
   loadBalancer?: LoadBalancerStatus[];
 
   suspendedStatus?: string;
-
-  [x: string]: any;
 
 };
 
@@ -1009,10 +873,10 @@ export interface WorkloadSpec {
 
   defaultOptions?: DefaultOptions;
 
-  localOptions?: LocalOptions;
+  localOptions?: LocalOptionsItem[];
 
   job?: {
-  schedule: string;
+  schedule: ScheduleType;
 
   concurrencyPolicy?: 'Forbid' | 'Replace' | 'Allow';
 
@@ -1025,22 +889,7 @@ export interface WorkloadSpec {
 };
 
   sidecar?: {
-  envoy?: {
-  accessLog?: AccessLog[];
-
-  clusters?: Cluster[];
-
-  excludedExternalAuth?: ExcExtAuth[];
-
-  excludedRateLimit?: ExcludedRateLimit[];
-
-  http?: HttpFilter[];
-
-  network?: any[];
-
-  volumes?: VolumeSpec[];
-
-};
+  envoy?: EnvoyFilters;
 
 };
 
@@ -1139,137 +988,9 @@ export interface WorkloadSpec {
 
 };
 
-  vm?: {
-  bootDisk?: {
-  source?: {
-  oci?: {
-  image: string;
+  vm?: VmSpec;
 
-};
-
-  http?: {
-  url: string;
-
-  checksum?: string;
-
-};
-
-};
-
-  persist?: {
-  volumeSet: string;
-
-};
-
-  bus?: 'virtio' | 'sata' | 'scsi';
-
-  bootOrder?: number;
-
-};
-
-  cpu?: {
-  sockets?: number;
-
-  threads?: number;
-
-};
-
-  firmware?: {
-  bootloader?: 'bios' | 'efi';
-
-  secureBoot?: boolean;
-
-  uuid?: string;
-
-  serial?: string;
-
-  smbios?: {
-  manufacturer?: string;
-
-  product?: string;
-
-  version?: string;
-
-  sku?: string;
-
-  family?: string;
-
-};
-
-};
-
-  guestOS?: 'linux' | 'windows';
-
-  networks?: {
-  name?: string;
-
-}[];
-
-  cloudInit?: {
-  userData?: string;
-
-  userDataBase64?: string;
-
-  userDataSecret?: string;
-
-  sshPublicKeySecrets?: string[];
-
-};
-
-  accessCredentials?: ({
-  sshPublicKeySecret: string;
-
-  users: string[];
-
-  deliveryMethod?: 'qemuGuestAgent' | 'configDrive';
-
-})[];
-
-  runStrategy?: 'Always' | 'RerunOnFailure' | 'Manual' | 'Halted';
-
-  clock?: {
-  timezone?: string;
-
-};
-
-  hostname?: string;
-
-  subdomain?: string;
-
-};
-
-  sandbox?: {
-  ide?: SandboxIde;
-
-  type?: SandboxType;
-
-  password?: string;
-
-  token?: string;
-
-  volume?: {
-  initialCapacity?: number;
-
-};
-
-  appPort?: number;
-
-  scaleToZeroDelay?: number;
-
-  scaling?: {
-  maxSessions?: number;
-
-  minWorkers?: number;
-
-  maxWorkers?: number;
-
-  idleDeleteDelay?: number;
-
-};
-
-  ttl?: string;
-
-};
+  sandbox?: SandboxSpec;
 
 }
 
@@ -1319,8 +1040,6 @@ export interface WorkloadStatus {
   loadBalancer?: LoadBalancerStatus[];
 
   suspendedStatus?: string;
-
-  [x: string]: any;
 
 }
 

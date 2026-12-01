@@ -1,6 +1,6 @@
 /* auto-generated */
 
-import { Link } from './base.js';
+import { Links } from './base.js';
 
 export interface Task {
   id?: string;
@@ -31,7 +31,7 @@ export interface Task {
 
 };
 
-  links?: Link[];
+  links?: Links;
 
 }
 

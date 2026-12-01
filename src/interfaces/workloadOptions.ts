@@ -44,32 +44,18 @@ export interface DefaultOptions {
   scaleUp?: {
   stabilizationWindowSeconds?: number;
 
-  selectPolicy?: 'Max' | 'Min' | 'Disabled';
+  selectPolicy?: HpaScalingSelectPolicy;
 
-  policies?: ({
-  type: 'Pods' | 'Percent';
-
-  value: number;
-
-  periodSeconds: number;
-
-})[];
+  policies?: HpaScalingPolicy[];
 
 };
 
   scaleDown?: {
   stabilizationWindowSeconds?: number;
 
-  selectPolicy?: 'Max' | 'Min' | 'Disabled';
+  selectPolicy?: HpaScalingSelectPolicy;
 
-  policies?: ({
-  type: 'Pods' | 'Percent';
-
-  value: number;
-
-  periodSeconds: number;
-
-})[];
+  policies?: HpaScalingPolicy[];
 
 };
 
@@ -117,11 +103,31 @@ export interface DefaultOptions {
 
 }
 
+export interface HpaScalingPolicy {
+  type: 'Pods' | 'Percent';
+
+  value: number;
+
+  periodSeconds: number;
+
+}
+
+export interface HpaScalingRules {
+  stabilizationWindowSeconds?: number;
+
+  selectPolicy?: HpaScalingSelectPolicy;
+
+  policies?: HpaScalingPolicy[];
+
+}
+
+export type HpaScalingSelectPolicy = 'Max' | 'Min' | 'Disabled';
+
 export interface KedaTrigger {
   type: string;
 
   metadata?: {
-  [x: string]: string | any;
+  [x: string]: any;
 
 };
 
@@ -183,32 +189,18 @@ export interface LocalOptionsItem {
   scaleUp?: {
   stabilizationWindowSeconds?: number;
 
-  selectPolicy?: 'Max' | 'Min' | 'Disabled';
+  selectPolicy?: HpaScalingSelectPolicy;
 
-  policies?: ({
-  type: 'Pods' | 'Percent';
-
-  value: number;
-
-  periodSeconds: number;
-
-})[];
+  policies?: HpaScalingPolicy[];
 
 };
 
   scaleDown?: {
   stabilizationWindowSeconds?: number;
 
-  selectPolicy?: 'Max' | 'Min' | 'Disabled';
+  selectPolicy?: HpaScalingSelectPolicy;
 
-  policies?: ({
-  type: 'Pods' | 'Percent';
-
-  value: number;
-
-  periodSeconds: number;
-
-})[];
+  policies?: HpaScalingPolicy[];
 
 };
 
@@ -300,32 +292,18 @@ export interface OptionsAutoscaling {
   scaleUp?: {
   stabilizationWindowSeconds?: number;
 
-  selectPolicy?: 'Max' | 'Min' | 'Disabled';
+  selectPolicy?: HpaScalingSelectPolicy;
 
-  policies?: ({
-  type: 'Pods' | 'Percent';
-
-  value: number;
-
-  periodSeconds: number;
-
-})[];
+  policies?: HpaScalingPolicy[];
 
 };
 
   scaleDown?: {
   stabilizationWindowSeconds?: number;
 
-  selectPolicy?: 'Max' | 'Min' | 'Disabled';
+  selectPolicy?: HpaScalingSelectPolicy;
 
-  policies?: ({
-  type: 'Pods' | 'Percent';
-
-  value: number;
-
-  periodSeconds: number;
-
-})[];
+  policies?: HpaScalingPolicy[];
 
 };
 

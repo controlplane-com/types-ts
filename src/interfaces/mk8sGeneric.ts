@@ -5,8 +5,6 @@ import { Labels, Taints, MaxPods } from './mk8sCommon.js';
 export interface GenericJoinParams {
   nodePoolName: string;
 
-  [x: string]: any;
-
 }
 
 export interface GenericPool {

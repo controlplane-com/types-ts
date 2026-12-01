@@ -37,8 +37,6 @@ export interface ClusterStatus {
 
   externalEndpoint?: string;
 
-  [x: string]: any;
-
 }
 
 export interface DbCluster {
@@ -60,16 +58,54 @@ export interface DbCluster {
 
   links?: Links;
 
-  spec?: ClusterSpec;
+  spec?: {
+  externalAccessEnabled?: boolean;
 
-  status?: ClusterStatus;
+  postgres: {
+  version?: '12.8' | '13.4';
+
+  storageGB: number;
+
+  defaults?: {
+  size: 'developer-2c-4g' | 'small-2c-8g' | 'standard-4c-16g' | 'large-8c-32g' | 'xlarge-16c-64g';
+
+  instances: number;
+
+};
+
+  locations?: ({
+  name?: string;
+
+  writable?: boolean;
+
+  size?: 'developer-2c-4g' | 'small-2c-8g' | 'standard-4c-16g' | 'large-8c-32g' | 'xlarge-16c-64g';
+
+  instances?: number;
+
+})[];
+
+};
+
+};
+
+  status?: {
+  parentId?: string;
+
+  externalEndpoint?: string;
+
+};
 
   alias?: string;
 
 }
 
 export interface DbClusterStatus {
-  data?: ClusterStatus;
+  data?: {
+  parentId?: string;
+
+  externalEndpoint?: string;
+
+};
 
   lastModified?: Date;
 

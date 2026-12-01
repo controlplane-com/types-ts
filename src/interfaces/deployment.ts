@@ -1,11 +1,11 @@
 /* auto-generated */
 
-import { Kind, Links } from './base.js';
+import { Name, Kind, Links } from './base.js';
 import { JobExecutionStatus } from './cronjob.js';
 import { ContainerStatus } from './containerstatus.js';
 
 export interface Deployment {
-  name: string;
+  name: Name;
 
   kind?: Kind;
 
@@ -13,7 +13,39 @@ export interface Deployment {
 
   lastModified?: Date;
 
-  status?: DeploymentStatus;
+  status?: {
+  endpoint?: string;
+
+  remote?: string;
+
+  lastProcessedVersion?: number;
+
+  expectedDeploymentVersion?: number;
+
+  identity?: {
+  link?: string;
+
+  version?: number;
+
+  appliedAt?: Date;
+
+};
+
+  internal?: any;
+
+  ready?: boolean;
+
+  deploying?: boolean;
+
+  versions?: DeploymentVersion[];
+
+  jobExecutions?: JobExecutionStatus[];
+
+  message?: string;
+
+  desiredScale?: number;
+
+};
 
 }
 
@@ -35,7 +67,14 @@ export interface DeploymentStatus {
 
   expectedDeploymentVersion?: number;
 
-  identity?: DeploymentIdentity;
+  identity?: {
+  link?: string;
+
+  version?: number;
+
+  appliedAt?: Date;
+
+};
 
   internal?: any;
 

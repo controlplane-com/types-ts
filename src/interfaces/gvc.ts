@@ -1,11 +1,10 @@
 /* auto-generated */
 
 import { Name, Kind, Tags, Links } from './base.js';
-import { Term } from './query.js';
-import { TracingCustomTag } from './tracing.js';
+import { Query } from './query.js';
+import { Tracing } from './tracing.js';
 import { EnvoyFilters } from './envoy.js';
 import { EnvVar } from './env.js';
-import { Memory } from './workload.js';
 
 export interface Gvc {
   id?: string;
@@ -32,33 +31,9 @@ export interface Gvc {
   staticPlacement?: {
   locationLinks?: string[];
 
-  locationQuery?: {
-  kind?: Kind;
+  locationQuery?: Query;
 
-  context?: {
-  [x: string]: any;
-
-};
-
-  fetch?: 'links' | 'items';
-
-  spec?: {
-  match?: 'all' | 'any' | 'none';
-
-  terms?: Term[];
-
-  sort?: {
-  by: string;
-
-  order?: 'asc' | 'desc';
-
-};
-
-};
-
-};
-
-  locationOptions?: LocationOptionsItem[];
+  locationOptions?: LocationOptions;
 
 };
 
@@ -70,40 +45,7 @@ export interface Gvc {
 
   aliasWorkloadLink?: string;
 
-  tracing?: {
-  sampling: number;
-
-  lightstep?: {
-  endpoint: string;
-
-  credentials?: string;
-
-};
-
-  customTags?: {
-  [x: string]: TracingCustomTag;
-
-};
-
-  provider?: {
-  otel?: {
-  endpoint: string;
-
-};
-
-  lightstep?: {
-  endpoint: string;
-
-  credentials?: string;
-
-};
-
-  controlplane?: {
-};
-
-};
-
-};
+  tracing?: Tracing;
 
   sidecar?: {
   envoy?: EnvoyFilters;
@@ -205,7 +147,7 @@ export interface GvcConfig {
 
   thinProvision?: number;
 
-  largeDiskSize?: Memory;
+  largeDiskSize?: string;
 
   capacityAI?: {
   memToCpuRatio?: number;
@@ -213,6 +155,11 @@ export interface GvcConfig {
 };
 
   spire?: boolean;
+
+}
+
+export interface GvcConfigCapacityAi {
+  memToCpuRatio?: number;
 
 }
 
@@ -261,37 +208,22 @@ export interface GvcLoadBalancerConfig {
 
 }
 
+export interface GvcLoadBalancerProbe {
+  timeoutSeconds?: number;
+
+  failureThreshold?: number;
+
+  successThreshold?: number;
+
+}
+
 export interface GvcSpec {
   staticPlacement?: {
   locationLinks?: string[];
 
-  locationQuery?: {
-  kind?: Kind;
+  locationQuery?: Query;
 
-  context?: {
-  [x: string]: any;
-
-};
-
-  fetch?: 'links' | 'items';
-
-  spec?: {
-  match?: 'all' | 'any' | 'none';
-
-  terms?: Term[];
-
-  sort?: {
-  by: string;
-
-  order?: 'asc' | 'desc';
-
-};
-
-};
-
-};
-
-  locationOptions?: LocationOptionsItem[];
+  locationOptions?: LocationOptions;
 
 };
 
@@ -303,40 +235,7 @@ export interface GvcSpec {
 
   aliasWorkloadLink?: string;
 
-  tracing?: {
-  sampling: number;
-
-  lightstep?: {
-  endpoint: string;
-
-  credentials?: string;
-
-};
-
-  customTags?: {
-  [x: string]: TracingCustomTag;
-
-};
-
-  provider?: {
-  otel?: {
-  endpoint: string;
-
-};
-
-  lightstep?: {
-  endpoint: string;
-
-  credentials?: string;
-
-};
-
-  controlplane?: {
-};
-
-};
-
-};
+  tracing?: Tracing;
 
   sidecar?: {
   envoy?: EnvoyFilters;
@@ -401,33 +300,9 @@ export interface LocationOptionsItem {
 export interface StaticPlacement {
   locationLinks?: string[];
 
-  locationQuery?: {
-  kind?: Kind;
+  locationQuery?: Query;
 
-  context?: {
-  [x: string]: any;
-
-};
-
-  fetch?: 'links' | 'items';
-
-  spec?: {
-  match?: 'all' | 'any' | 'none';
-
-  terms?: Term[];
-
-  sort?: {
-  by: string;
-
-  order?: 'asc' | 'desc';
-
-};
-
-};
-
-};
-
-  locationOptions?: LocationOptionsItem[];
+  locationOptions?: LocationOptions;
 
 }
 

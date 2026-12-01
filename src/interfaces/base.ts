@@ -25,7 +25,10 @@ export interface Base {
 
   description?: string;
 
-  tags?: Tags;
+  tags?: {
+  [x: string]: any;
+
+};
 
   created?: Date;
 

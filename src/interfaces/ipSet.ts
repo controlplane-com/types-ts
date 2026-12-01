@@ -41,7 +41,14 @@ export interface IpSet {
 
 };
 
-  status?: IpSetStatus;
+  status?: {
+  ipAddresses?: IpAddress[];
+
+  error?: string;
+
+  warning?: string;
+
+};
 
 }
 

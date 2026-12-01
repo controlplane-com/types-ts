@@ -61,8 +61,6 @@ export interface SdcConnection {
 export interface TritonJoinParams {
   nodePoolName: string;
 
-  [x: string]: any;
-
 }
 
 export interface TritonPool {

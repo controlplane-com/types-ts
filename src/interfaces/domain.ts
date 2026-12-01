@@ -1,6 +1,6 @@
 /* auto-generated */
 
-import { Kind, Tags, Links, LocalLink } from './base.js';
+import { Kind, Tags, Links, Regex } from './base.js';
 
 export type CertChallengeType = 'http01' | 'dns01';
 
@@ -34,9 +34,51 @@ export interface Domain {
 
   name?: string;
 
-  spec?: DomainSpec;
+  spec?: {
+  dnsMode?: 'cname' | 'ns';
 
-  status?: DomainStatus;
+  gvcLink?: string;
+
+  certChallengeType?: 'http01' | 'dns01';
+
+  certificateGeneratorLink?: string;
+
+  workloadLink?: string;
+
+  acceptAllHosts?: boolean;
+
+  acceptAllSubdomains?: boolean;
+
+  ports?: ExternalPort[];
+
+};
+
+  status?: {
+  endpoints?: {
+  url: string;
+
+  workloadLink?: string;
+
+}[];
+
+  status?: 'initializing' | 'ready' | 'pendingDnsConfig' | 'pendingCertificate' | 'usedByGvc' | 'warning' | 'created' | 'updated' | 'deleted' | 'errored' | 'ignored';
+
+  warning?: string;
+
+  statusUpdated?: Date;
+
+  locations?: ({
+  name: string;
+
+  certificateStatus?: 'initializing' | 'ready' | 'pendingDnsConfig' | 'pendingCertificate' | 'ignored' | 'errored';
+
+})[];
+
+  fingerprint?: string;
+
+  dnsConfig?: DnsConfigRecord[];
+
+};
 
 }
 
@@ -63,7 +105,7 @@ export interface DomainStatus {
   endpoints?: {
   url: string;
 
-  workloadLink?: LocalLink;
+  workloadLink?: string;
 
 }[];
 
@@ -99,7 +141,7 @@ export interface ExternalPort {
   allowOrigins?: {
   exact?: string;
 
-  regex?: string;
+  regex?: Regex;
 
 }[];
 
@@ -135,9 +177,9 @@ export interface ExternalPort {
 }
 
 export interface ExternalPortTLS {
-  minProtocolVersion?: 'TLSV1_3' | 'TLSV1_2' | 'TLSV1_1' | 'TLSV1_0';
+  minProtocolVersion?: ExternalPortTlsMinProtocolVersion;
 
-  cipherSuites?: ('ECDHE-ECDSA-AES256-GCM-SHA384' | 'ECDHE-ECDSA-CHACHA20-POLY1305' | 'ECDHE-ECDSA-AES128-GCM-SHA256' | 'ECDHE-RSA-AES256-GCM-SHA384' | 'ECDHE-RSA-CHACHA20-POLY1305' | 'ECDHE-RSA-AES128-GCM-SHA256' | 'AES256-GCM-SHA384' | 'AES128-GCM-SHA256' | 'TLS_RSA_WITH_AES_256_GCM_SHA384' | 'TLS_RSA_WITH_AES_128_GCM_SHA256' | 'TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256' | 'TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384' | 'TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256' | 'TLS_CHACHA20_POLY1305_SHA256' | 'TLS_AES_256_GCM_SHA384' | 'TLS_AES_128_GCM_SHA256' | 'DES-CBC3-SHA' | 'ECDHE-RSA-AES128-SHA' | 'ECDHE-RSA-AES256-SHA' | 'AES128-SHA' | 'AES256-SHA')[];
+  cipherSuites?: ExternalPortTlsCipherSuites[];
 
   clientCertificate?: {
   secretLink?: string;
@@ -150,6 +192,10 @@ export interface ExternalPortTLS {
 };
 
 }
+
+export type ExternalPortTlsCipherSuites = 'ECDHE-ECDSA-AES256-GCM-SHA384' | 'ECDHE-ECDSA-CHACHA20-POLY1305' | 'ECDHE-ECDSA-AES128-GCM-SHA256' | 'ECDHE-RSA-AES256-GCM-SHA384' | 'ECDHE-RSA-CHACHA20-POLY1305' | 'ECDHE-RSA-AES128-GCM-SHA256' | 'AES256-GCM-SHA384' | 'AES128-GCM-SHA256' | 'TLS_RSA_WITH_AES_256_GCM_SHA384' | 'TLS_RSA_WITH_AES_128_GCM_SHA256' | 'TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256' | 'TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384' | 'TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256' | 'TLS_CHACHA20_POLY1305_SHA256' | 'TLS_AES_256_GCM_SHA384' | 'TLS_AES_128_GCM_SHA256' | 'DES-CBC3-SHA' | 'ECDHE-RSA-AES128-SHA' | 'ECDHE-RSA-AES256-SHA' | 'AES128-SHA' | 'AES256-SHA';
+
+export type ExternalPortTlsMinProtocolVersion = 'TLSV1_3' | 'TLSV1_2' | 'TLSV1_1' | 'TLSV1_0';
 
 export interface HeaderOperation {
   set?: {
@@ -177,22 +223,23 @@ export interface Route {
   hostRegex?: string;
 
   headers?: {
-  request?: HeaderOperation;
+  request?: {
+  set?: {
+  [x: string]: EnvoyHeaderValue;
+
+};
+
+};
 
 };
 
   replica?: number;
 
-  mirror?: {
-  workloadLink: string;
-
-  port?: number;
-
-  percent: number;
-
-}[];
+  mirror?: RouteMirror[];
 
   canaries?: RouteCanary[];
+
+  sessionAffinity?: RouteSessionAffinity;
 
 }
 
@@ -205,12 +252,22 @@ export interface RouteCanary {
 
 }
 
+export interface RouteCanaryAffinity {
+  cookie: string;
+
+}
+
 export interface RouteMirror {
   workloadLink: string;
 
   port?: number;
 
   percent: number;
+
+}
+
+export interface RouteSessionAffinity {
+  canary: RouteCanaryAffinity;
 
 }
 

@@ -8,7 +8,16 @@ export interface ContainerStatus {
 
   ready?: boolean;
 
-  resources?: DeploymentResources;
+  resources?: {
+  replicas?: number;
+
+  replicasReady?: number;
+
+  cpu?: number;
+
+  memory?: number;
+
+};
 
   message?: string;
 
