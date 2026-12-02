@@ -7,6 +7,8 @@ export interface AwsIdentity {
 
   policyRefs?: PolicyRef[];
 
+  inlinePolicy?: AwsInlinePolicy;
+
   trustPolicy?: {
   Version?: string;
 
@@ -20,6 +22,8 @@ export interface AwsIdentity {
   roleName?: AwsRoleName;
 
 }
+
+export type AwsInlinePolicy = string;
 
 export interface AwsPolicyDocument {
   Version?: string;
@@ -106,6 +110,8 @@ export interface Identity {
   cloudAccountLink: string;
 
   policyRefs?: PolicyRef[];
+
+  inlinePolicy?: AwsInlinePolicy;
 
   trustPolicy?: {
   Version?: string;
