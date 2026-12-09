@@ -253,7 +253,9 @@ export interface RouteCanary {
 }
 
 export interface RouteCanaryAffinity {
-  cookie: string;
+  cookie?: string;
+
+  header?: string;
 
 }
 
