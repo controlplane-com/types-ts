@@ -39,6 +39,8 @@ export interface Discovery {
 
   auth?: string;
 
+  builder?: string;
+
 };
 
   firebase?: {

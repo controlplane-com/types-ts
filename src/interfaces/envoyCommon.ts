@@ -40,6 +40,8 @@ export type ApiType = 'DEPRECATED_AND_UNAVAILABLE_DO_NOT_USE' | 'REST' | 'GRPC' 
 
 export type ApiVersion = 'AUTO' | 'V2' | 'V3';
 
+export type Binary = any;
+
 export interface BindConfig {
   source_address?: SocketAddress;
 
@@ -80,7 +82,7 @@ export interface CustomHealthCheck {
 export interface DataSource {
   filename?: string;
 
-  inline_bytes?: any;
+  inline_bytes?: Binary;
 
   inline_string?: string;
 
@@ -289,7 +291,7 @@ export interface HeaderValue {
 
   value?: string;
 
-  raw_value?: any;
+  raw_value?: Binary;
 
 }
 
@@ -352,7 +354,7 @@ export interface HealthCheck {
 export interface HealthCheckPayload {
   text?: string;
 
-  binary?: any;
+  binary?: Binary;
 
 }
 
@@ -678,7 +680,7 @@ export interface SocketOption {
 
   int_value?: number;
 
-  buf_value?: any;
+  buf_value?: Binary;
 
   state?: 'STATE_PREBIND' | 'STATE_BOUND' | 'STATE_LISTENING';
 

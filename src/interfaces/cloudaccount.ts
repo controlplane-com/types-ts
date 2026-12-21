@@ -1,6 +1,7 @@
 /* auto-generated */
 
 import { Name, Kind, Tags, Links, CloudProvider } from './base.js';
+import { GcpRoleName, GcpCondition } from './identity.js';
 
 export interface AwsConfig {
   roleArn: string;
@@ -57,8 +58,19 @@ export interface CloudAccountStatus {
 
 }
 
+export interface GcpBoundaryBinding {
+  roles: GcpRoleName[];
+
+  condition?: GcpCondition;
+
+}
+
 export interface GcpConfig {
   projectId: string;
+
+  bridgeAccountEmail?: string;
+
+  projectBoundaryBindings?: GcpBoundaryBinding[];
 
 }
 

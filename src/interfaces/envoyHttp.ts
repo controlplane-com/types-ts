@@ -1,6 +1,6 @@
 /* auto-generated */
 
-import { Priority, StringMatcher, RuntimeFractionalPercent, UInt32, GrpcService, ListStringMatcher, HeaderValue, HttpStatus, FractionalPercent, RuntimeFeatureFlag, ApiVersion, Duration, DurationRestricted, RetryPolicy, Empty, RouteMatch, RouteMatchRestricted, HeaderValueOption, DataSource, GoogleCallCredentials, Struct } from './envoyCommon.js';
+import { Priority, StringMatcher, RuntimeFractionalPercent, UInt32, GrpcService, ListStringMatcher, HeaderValue, HttpStatus, FractionalPercent, RuntimeFeatureFlag, ApiVersion, Binary, Duration, DurationRestricted, RetryPolicy, Empty, RouteMatch, RouteMatchRestricted, HeaderValueOption, DataSource, GoogleCallCredentials, Struct } from './envoyCommon.js';
 
 export interface BufferSettings {
   max_request_bytes?: number;
@@ -171,7 +171,7 @@ export interface GrpcJsonTranscoder {
   typed_config?: {
   proto_descriptor?: string;
 
-  proto_descriptor_bin?: any;
+  proto_descriptor_bin?: Binary;
 
   services?: string[];
 

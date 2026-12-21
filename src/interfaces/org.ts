@@ -123,7 +123,14 @@ export interface Org {
 
   endpointPrefix?: string;
 
+  plan?: string;
+
 };
+
+}
+
+export interface OrgClusterIstioShards {
+  [x: string]: string;
 
 }
 
@@ -133,6 +140,18 @@ export interface OrgConfig {
   gcpServiceConnects?: string[];
 
   quotaOverrides?: QuotaOverride[];
+
+  istioShards?: OrgIstioShards;
+
+  clusters?: {
+  [x: string]: string[];
+
+};
+
+}
+
+export interface OrgIstioShards {
+  [x: string]: OrgClusterIstioShards;
 
 }
 
@@ -240,6 +259,8 @@ export interface OrgStatus {
   active?: boolean;
 
   endpointPrefix?: string;
+
+  plan?: string;
 
 }
 

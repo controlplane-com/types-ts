@@ -40,6 +40,11 @@ export interface Base {
 
 export type CloudProvider = 'aws' | 'gcp' | 'azure' | 'ngs';
 
+export interface Extras {
+  [x: string]: any;
+
+}
+
 export type ImageLink = string;
 
 export type Kind = 'org' | 'cloudaccount' | 'policy' | 'user' | 'group' | 'resource' | 'task' | 'permissions' | 'serviceaccount' | 'secret' | 'location' | 'gvc' | 'workload' | 'quota' | 'identity' | 'deployment' | 'event' | 'domain' | 'image' | 'ipset' | 'resourcepolicy' | 'agent' | 'accessreport' | 'policymembership' | 'dbcluster' | 'auditctx' | 'memcachecluster' | 'spicedbcluster' | 'tenant' | 'mk8s' | 'command' | 'imagesummary' | 'volumeset' | 'sandboximage' | 'certificategenerator';

@@ -72,14 +72,7 @@ export interface GcpIdentity {
 
   roles?: GcpRoleName[];
 
-  condition?: {
-  title: string;
-
-  description?: string;
-
-  expression: string;
-
-};
+  condition?: GcpCondition;
 
 }[];
 
@@ -139,14 +132,7 @@ export interface Identity {
 
   roles?: GcpRoleName[];
 
-  condition?: {
-  title: string;
-
-  description?: string;
-
-  expression: string;
-
-};
+  condition?: GcpCondition;
 
 }[];
 
